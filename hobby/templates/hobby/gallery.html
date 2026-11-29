@@ -1,0 +1,24 @@
+{% extends "hobby/base.html" %}
+
+{% block content %}
+    <h2>Galeria – Stal Gorzów</h2>
+    <p>Wszystkich wpisów w bazie: <strong>{{ total_count }}</strong></p>
+
+    {% for item in items %}
+        <div style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+            <h3>
+                <a href="{% url 'item_detail' item.id %}">{{ item.title }}</a>
+            </h3>
+            <p>Punkty: {{ item.points }} | Data: {{ item.event_date }}</p>
+            <p>
+                {% if item.is_favorite %}
+                    Ulubiony wpis
+                {% else %}
+                    Zwykły wpis
+                {% endif %}
+            </p>
+        </div>
+    {% empty %}
+        <p>Brak wpisów w bazie.</p>
+    {% endfor %}
+{% endblock %}

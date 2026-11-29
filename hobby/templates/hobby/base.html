@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje Hobby</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #ffb6dc; }
+        header { background-color: #ff51ab; color: white; padding: 15px; text-align: center; }
+        nav { display: flex; justify-content: center; background-color: #fd379e ; padding: 10px; } /* Flexbox wymóg */
+        nav a { color: white; text-decoration: none; padding: 10px 20px; }
+        nav a:hover { background-color: #ff51ab; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; background: #ffb6dc; border-radius: 5px; }
+        footer { text-align: center; padding: 10px; background-color: #ff51ab; color: white; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Moje hobby</h1>
+    </header>
+    
+    <nav>
+        <a href="{% url 'home' %}">Start</a>
+        <a href="{% url 'about' %}">O hobby</a>
+        <a href="{% url 'gallery' %}">Galeria</a>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Moje Hobby</p>
+    </footer>
+</body>
+</html>

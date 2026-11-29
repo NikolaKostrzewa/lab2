@@ -1,0 +1,11 @@
+{% extends "hobby/base.html" %}
+
+{% block content %}
+    <h2>{{ item.title }}</h2>
+    <p><strong>Data:</strong> {{ item.event_date }}</p>
+    <p><strong>Punkty:</strong> {{ item.points }}</p>
+    <p><strong>Ulubiony:</strong> {% if item.is_favorite %}Tak{% else %}Nie{% endif %}</p>
+    <p><strong>Opis:</strong></p>
+    <p>{{ item.description }}</p>
+    <p><a href="{% url 'gallery' %}">← Wróć do galerii</a></p>
+{% endblock %}
